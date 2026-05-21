@@ -11,6 +11,7 @@ struct Player
 void fight(struct Player *g);
 void heal(struct Player *g);
 void explore(struct Player *g);
+void shop(struct Player *g); // New function declaration
 
 
 void fight(struct Player *g)
@@ -77,6 +78,48 @@ void explore(struct Player *g)
     }
 }
 
+// New feature implementation
+void shop(struct Player *g)
+{
+    int item;
+    printf("\n🛒 Welcome to the Shop! Your Coins: %d\n", g->coins);
+    printf("1. Overheal Potion (+40 HP, can break 100 limit) - 15 coins\n");
+    printf("2. Secret Experience Scroll (+35 XP) - 10 coins\n");
+    printf("3. Exit Shop\n> ");
+    scanf("%d", &item);
+
+    if (item == 1)
+    {
+        if (g->coins >= 15)
+        {
+            g->health += 40;
+            g->coins -= 15;
+            printf("🧪 Gulp! Your health skyrocketed to %d HP.\n", g->health);
+        }
+        else
+        {
+            printf("❌ Not enough coins for the potion!\n");
+        }
+    }
+    else if (item == 2)
+    {
+        if (g->coins >= 10)
+        {
+            g->xp += 35;
+            g->coins -= 10;
+            printf("📜 You read the scroll! Your XP is now %d.\n", g->xp);
+        }
+        else
+        {
+            printf("❌ Not enough coins for the scroll!\n");
+        }
+    }
+    else
+    {
+        printf("👋 Leaving the shop.\n");
+    }
+}
+
 int main(void)
 {
     struct Player player;
@@ -94,9 +137,9 @@ int main(void)
 
     while (player.health > 0)
     {
-        printf("\n💪 Health: %d | ⭐ XP: %d | 💰 coins: %d\n", player.health, player.xp, player.coins);
+        printf("\n💪 Health: %d | ⭐ XP: %d | 💰 Coins: %d\n", player.health, player.xp, player.coins);
         printf("Choose an action:\n");
-        printf("1. Explore 🌍\n2. Fight 🐉\n3. Heal 💊\n4. Quit ❌\n> ");
+        printf("1. Explore 🌍\n2. Fight 🐉\n3. Heal 💊\n4. Visit Shop 🛒\n5. Quit ❌\n> ");
         scanf("%d", &choice);
 
         if (choice == 1)
@@ -106,6 +149,8 @@ int main(void)
         else if (choice == 3)
             heal(&player);
         else if (choice == 4)
+            shop(&player); // Connect choice 4 to shop
+        else if (choice == 5)
         {
             printf("You retire from your adventure. 🏰\n");
             return 0;
